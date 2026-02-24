@@ -31,10 +31,8 @@ interface AnalyseData {
   productiviteit: number;
 }
 
-// MODULE INTERFACES
 interface ReportSchedule { mRID: string; starttime: string; installation: string; profile: string; status: boolean; length: string; emailTemplate: string; contactPerson: string; scheme: string; addReport: boolean; }
 
-// Data Kwaliteit - Datapunt met flags voor de tabel weergave
 interface DataTableRow {
   timestamp: string;
   value: number | null;
@@ -45,21 +43,16 @@ interface DataTableRow {
   selected?: boolean;
 }
 
-// Validatie Regel - uitgebreid model
 interface ValidationRuleExtended {
   mRID: string;
   name: string;
   unit: string;
-  // Completeness
-  expectedInterval: number;        // Verwacht meetinterval in minuten (bv. 15 = elke 15 min)
-  maxMissingSignals: number;        // Max aaneengesloten ontbrekende intervals → Missing flag
-  // Validity (Range)
+  expectedInterval: number;
+  maxMissingSignals: number;
   minValue: number;
   maxValue: number;
-  // Accuracy (Moving Mean Control Limits)
-  movingMeanWindow: number;   // default 5
-  controlLimitFactor: number; // std dev multiplier, default 3
-  // Cross-variable check
+  movingMeanWindow: number;
+  controlLimitFactor: number;
   crossCheckEnabled: boolean;
   crossCheckVariable: string;
   crossCheckOperator: 'must_be_less_than' | 'must_be_greater_than' | 'must_equal';
@@ -70,10 +63,10 @@ interface VisualizationBinding {
     position: string; 
     trigger: string; 
     refreshRate: number; 
-    visualizations: string[];           // Verplicht: minimaal één
-    scopeMode: 'profiles' | 'clusters'; // Verplicht: kies één van de twee modi
-    profiles: string[];                 // Actief als scopeMode === 'profiles'
-    clusters: string[];                 // Actief als scopeMode === 'clusters'
+    visualizations: string[];
+    scopeMode: 'profiles' | 'clusters';
+    profiles: string[];
+    clusters: string[];
 }
 interface DataValidationVariable { mRID: string; unitId: string; name: string; cumulative: boolean; minimum: number; maximum: number; maxInactiveSignals: number; movingRange: number; mean: number; standardDeviation: number; }
 interface DataQualityReport { mRID: string; analysisDate: string; qualityScore: number; completeness: number; validity: number; accuracyScore: number; }
@@ -94,29 +87,28 @@ export class App implements OnInit {
   public cd = inject(ChangeDetectorRef);
   Highcharts: typeof Highcharts = Highcharts;
   chartInstance: Highcharts.Chart | undefined;
-private http = inject(HttpClient);
-scatterChartOptions: any;
-  // NAVIGATIE
+  private http = inject(HttpClient);
+  scatterChartOptions: any;
+
+  // --- NAVIGATIE ---
   currentView: 'ems' | 'ates' = 'ems'; 
   activeAtesPage: string = 'proces'; 
   showReportingMenu: boolean = false;
   showSettingsMenu: boolean = false;
-
   showExportMenu: boolean = false;
   showExportModal: boolean = false;
   validationTab: string = 'completeness';
 
-  // MODALS
+  // --- MODALS ---
   isAddingSchedule: boolean = false; isAddingBinding: boolean = false; isAddingCluster: boolean = false; 
   isViewingIssues: boolean = false; isCorrectingIssue: boolean = false;
 
-  // DATA QUALITY STATE
+  // --- DATA QUALITY STATE ---
   showDataQuality: boolean = false;
   
   selectedDQVariable: string = 'Supply Temperature';
   dqVariables: string[] = ['Supply Temperature', 'Return Temperature', 'Flow', 'Power', 'Total Energy', 'Pressure'];
 
-  // NIEUW: Frequentie en Tijdsduur
   selectedFrequency: string = '15 minuten';
   dqFrequencies: string[] = ['1 minuut', '5 minuten', '15 minuten', '1 uur', '1 dag'];
 
@@ -133,23 +125,23 @@ scatterChartOptions: any;
       }, 600);
   }
 
-  // STATE
+  // --- STATE ---
   selectedScope: string = 'campus'; 
   selectedNodeName: string = 'Campus Drachten';
   selectedNodeType: string = 'Campus';
 
   // --- ANALYSE & RAPPORTAGE STATE ---
-  analysisMode: 'Analyse' | 'Reporting' = 'Analyse'; // Voor de aparte Analyse pagina
-  procesViewMode: 'Analyse' | 'ClusterReporting' = 'Analyse'; // NIEUW: Voor de Proces pagina
+  analysisMode: 'Analyse' | 'Reporting' = 'Analyse';
+  procesViewMode: 'Analyse' | 'ClusterReporting' = 'Analyse';
   selectedGraphType: string = 'TimeSeries';
   selectedProfile: string = 'Standaard Analyse'; 
 
-  // EMS DATA
+  // --- EMS DATA ---
   atesTotalFlow: number = 0; solarPower: number = 45.2; evTotalLoad: number = 42; indoorTemp: number = 21.5;
   rapportStatus: 'idle' | 'loading' | 'success' = 'idle';
   dqGaps: number = 4; dqSpikes: number = 12; isCorrecting: boolean = false;
 
-  // BASE DATA
+  // --- BASE DATA ---
   baseData: AnalyseData[] = [
   {
     "datum": "Jan",
@@ -382,14 +374,14 @@ scatterChartOptions: any;
     }));
   }
 
-  // DATA PER GEBOUW
+  // --- DATA PER GEBOUW ---
   jaarRapportGebouw1 = this.genData(0.15); 
   jaarRapportGebouw2 = this.genData(0.25); 
   jaarRapportGebouw3 = this.genData(0.20); 
   jaarRapportGebouw4 = this.genData(0.30); 
   jaarRapportGebouw5 = this.genData(0.10);
 
-  // DATA KWALITEIT
+  // --- DATA KWALITEIT ---
   qualityReport: DataQualityReport = { mRID: 'QR-2025-01', analysisDate: new Date().toISOString(), qualityScore: 8.4, completeness: 98, validity: 92, accuracyScore: 95 };
   
   detectedIssues: DataIssue[] = [
@@ -402,13 +394,11 @@ scatterChartOptions: any;
     { id: 'ERR-07', timestamp: '2025-01-09 21:00', variable: 'Temp_Aanvoer_W01',  value: 3.5,   type: 'Accuracy',      description: 'Afwijking t.o.v. moving mean (Z = 4.2σ)' },
   ];
 
-  // Uitgebreide validatie regels
   validationRulesExtended: ValidationRuleExtended[] = [
     { mRID: 'VAL-01', name: 'Heat extracted (daily total)', unit: 'm³',  expectedInterval: 1, maxMissingSignals: 2, minValue: 0,   maxValue: 100, movingMeanWindow: 10, controlLimitFactor: 5, crossCheckEnabled: false, crossCheckVariable: '', crossCheckOperator: 'must_be_less_than' },
     { mRID: 'VAL-02', name: 'Cold extracted (daily total)', unit: 'm³',  expectedInterval: 1, maxMissingSignals: 2, minValue: 0,   maxValue: 100, movingMeanWindow: 10, controlLimitFactor: 5, crossCheckEnabled: false, crossCheckVariable: '', crossCheckOperator: 'must_be_less_than' },
   ];
   
-  // Legacy (behouden voor backwards compat)
   validationRules: DataValidationVariable[] = [
     { mRID: 'VAL-01', unitId: '°C',   name: 'Temperatuur Bronnen',  cumulative: false, minimum: 4, maximum: 25,  maxInactiveSignals: 5,  movingRange: 2, mean: 12, standardDeviation: 1.5 },
     { mRID: 'VAL-02', unitId: 'm³/h', name: 'Flow Hoofdleiding',    cumulative: true,  minimum: 0, maximum: 150, maxInactiveSignals: 10, movingRange: 10, mean: 45, standardDeviation: 5 },
@@ -423,12 +413,11 @@ scatterChartOptions: any;
   manualCorrectionValue: number = 0;
   correctionMethods = ['ManualOverwrite', 'LastGoodValue', 'Interpolate', 'ReplaceWithZero', 'Discard'];
 
-  // Dummy Z-score per issue id (berekend op basis van mean/std van het signaal)
   issueZScores: {[key: string]: number} = {
-    'ERR-01': 8.7,   // extreme outlier
-    'ERR-02': 0,     // missing, geen z-score
+    'ERR-01': 8.7,
+    'ERR-02': 0,
     'ERR-03': 3.8,
-    'ERR-04': 33.0, // Accumulated value after 7× Missing
+    'ERR-04': 33.0,
     'ERR-05': 5.2,
     'ERR-06': 4.1,
     'ERR-07': 4.2,
@@ -441,23 +430,21 @@ scatterChartOptions: any;
 
   getZScoreColor(z: number | null): string {
     if (z === null) return '#94a3b8';
-    if (z >= 5)    return '#dc2626'; // Rood - extreem
-    if (z >= 3)    return '#ea580c'; // Oranje - significant
-    return '#ca8a04';                 // Geel - mild
+    if (z >= 5)    return '#dc2626';
+    if (z >= 3)    return '#ea580c';
+    return '#ca8a04';
   }
 
-  // DATA TABEL (grafiektype = Tabel) - dummy dagwaarden voor geselecteerde variabele
-  // ── Echte DQ-tabel state ────────────────────────────────────────────────────
+  // --- DATA TABEL STATE ---
   realDqRows: DataTableRow[] = [];
   dqTableLoading: boolean    = false;
   dqTableLoaded:  boolean    = false;
   dqTableError:   string     = '';
-  dqColHeat:      boolean    = true;   // true = warmte, false = koude
+  dqColHeat:      boolean    = true;
   dqMode:         'heat' | 'cold' | 'demo' | 'energie' = 'heat';
 
   get dataTableRows(): DataTableRow[] { return this.realDqRows; }
 
-  // ── Demo data: Missing-periode gevolgd door geaccumuleerde waarde ─────────
   loadDemoData() {
     this.dqTableLoading = true;
     this.dqTableLoaded  = false;
@@ -465,9 +452,6 @@ scatterChartOptions: any;
     this.realDqRows     = [];
     this.cd.detectChanges();
 
-    // 30 dagwaardes: normaal ~20 m3/dag
-    // Dag 8+9: Missing (niet ontvangen)
-    // Dag 10: geaccumuleerd over 3 dagen (~60 m3) → Accuracy flag
     const baseMean = 20;
     const baseStd  = 2.5;
     const seed = (i: number) => {
@@ -540,8 +524,6 @@ scatterChartOptions: any;
     this.cd.detectChanges();
   }
 
-  // Validatieparameters (jouw instellingen)
-  // Validatieparameters per modus
   private readonly DQ_CFG: { [key: string]: { min: number; max: number; sigma: number; window: number; maxMissing: number; missingFill: number | null; interval: string } } = {
     heat:    { min:   0, max: 100, sigma: 5, window: 10, maxMissing:  2, missingFill: null, interval: '1 dag'     },
     cold:    { min:   0, max: 100, sigma: 5, window: 10, maxMissing:  2, missingFill: null, interval: '1 dag'     },
@@ -549,7 +531,6 @@ scatterChartOptions: any;
     demo:    { min:   0, max: 100, sigma: 5, window: 10, maxMissing:  2, missingFill: null, interval: '1 dag'     },
   };
 
-  // Shortcuts voor backwards compatibility
   private get DQ_MIN()         { return this.DQ_CFG[this.dqMode]?.min         ?? 0;    }
   private get DQ_MAX()         { return this.DQ_CFG[this.dqMode]?.max         ?? 100;  }
   private get DQ_SIGMA()       { return this.DQ_CFG[this.dqMode]?.sigma       ?? 5;    }
@@ -568,8 +549,6 @@ scatterChartOptions: any;
         next: (csv: string) => {
           const lines = csv.split(/\r?\n/).filter(l => l.trim().length > 0);
 
-          // ── 1. Parse CSV ────────────────────────────────────────────────────
-          // Kolommen: datum, koude_m3, warmte_m3
           const parsed: { date: string; cold: number | null; heat: number | null }[] = [];
           for (let i = 1; i < lines.length; i++) {
             const cols = lines[i].split(',');
@@ -587,20 +566,17 @@ scatterChartOptions: any;
             return;
           }
 
-          // ── 2. Kies kolom ───────────────────────────────────────────────────
           const values: (number | null)[] = parsed.map(p =>
             this.dqColHeat ? p.heat : p.cold
           );
           const colLabel = this.dqColHeat ? 'Warmte onttrokken' : 'Koude onttrokken';
 
-          // ── 3. Globale stats (alleen op geldige waarden) ───────────────────
           const valid = values.filter(v => v !== null && !isNaN(v as number)) as number[];
           const gMean = valid.reduce((a, b) => a + b, 0) / valid.length;
           const gStd  = Math.sqrt(
             valid.reduce((s, v) => s + Math.pow(v - gMean, 2), 0) / valid.length
           );
 
-          // ── 4. Valideer elke dag ────────────────────────────────────────────
           const rows: DataTableRow[] = [];
           let   consecutiveMissing   = 0;
 
@@ -623,7 +599,6 @@ scatterChartOptions: any;
               consecutiveMissing = 0;
               const v = val as number;
 
-              // Moving mean Z-score
               const windowVals = (values.slice(Math.max(0, i - this.DQ_WINDOW), i)
                 .filter(x => x !== null && !isNaN(x as number))) as number[];
 
@@ -637,14 +612,12 @@ scatterChartOptions: any;
                 zScore = gStd > 0 ? parseFloat(Math.abs((v - gMean) / gStd).toFixed(2)) : 0;
               }
 
-              // Validity (range)
               if (v < this.DQ_MIN || v > this.DQ_MAX) {
                 flag = 'Validity';
                 desc = v < this.DQ_MIN
                   ? `Waarde ${v.toFixed(1)} m³ < minimum (${this.DQ_MIN})`
                   : `Waarde ${v.toFixed(1)} m³ > maximum (${this.DQ_MAX})`;
               }
-              // Accuracy (Z-score)
               else if (zScore !== null && zScore > this.DQ_SIGMA) {
                 flag = 'Accuracy';
                 desc = `Z-score ${zScore.toFixed(1)}σ exceeds threshold of ${this.DQ_SIGMA}σ`;
@@ -662,7 +635,6 @@ scatterChartOptions: any;
             });
           }
 
-          // Nieuwste bovenaan
           this.realDqRows     = rows.reverse();
           this.dqTableLoaded  = true;
           this.dqTableLoading = false;
@@ -690,8 +662,6 @@ scatterChartOptions: any;
         next: (csv: string) => {
           const lines = csv.split(/\r?\n/).filter(l => l.trim().length > 0);
 
-          // Formaat: M/D/YY HH:MM, koude_kWh, warmte_kWh
-          // Voorbeeld: 1/2/24 14:30,0,0.009  →  2 januari 2024 14:30
           const parseMDY = (raw: string): string => {
             const [datePart, timePart = '00:00'] = raw.trim().split(' ');
             const [m, d, y] = datePart.split('/');
@@ -720,16 +690,13 @@ scatterChartOptions: any;
             return;
           }
 
-          // Gebruik warmte-koude balans per kwartier als te valideren waarde
-          // Ontbrekende kwartieren worden op 0 gezet (missingFill = 0)
           const values: (number | null)[] = parsed.map(p => {
             if (p.heat === null || p.cold === null || isNaN(p.heat as number) || isNaN(p.cold as number)) {
-              return cfg.missingFill;  // 0 voor ontbrekend kwartier
+              return cfg.missingFill;
             }
             return parseFloat(((p.heat as number) - (p.cold as number)).toFixed(3));
           });
 
-          // Globale stats
           const valid  = values.filter(v => v !== null && !isNaN(v as number)) as number[];
           const gMean  = valid.reduce((a, b) => a + b, 0) / valid.length;
           const gStd   = Math.sqrt(valid.reduce((s, v) => s + Math.pow(v - gMean, 2), 0) / valid.length);
@@ -800,7 +767,6 @@ scatterChartOptions: any;
       });
   }
 
-    // KPI-samenvatting na analyse
   get dqSummary() {
     const total    = this.realDqRows.length;
     if (total === 0) return null;
@@ -864,7 +830,6 @@ scatterChartOptions: any;
   }
 
   openTableRowCorrection(row: DataTableRow) {
-    // Zet als selected issue zodat de correctie modal werkt
     this.selectedIssue = {
       id: 'TABLE-ROW',
       timestamp: row.timestamp,
@@ -877,7 +842,7 @@ scatterChartOptions: any;
     this.isCorrectingIssue = true;
   }
 
-  // VALIDATIE REGELS BEHEER
+  // --- VALIDATIE REGELS BEHEER ---
   isAddingValidationRule: boolean = false;
   isEditingValidationRule: boolean = false;
   editingRuleIndex: number = -1;
@@ -928,7 +893,7 @@ scatterChartOptions: any;
   availableVariableNames: string[] = ['Temperatuur Aanvoer Warm', 'Flow Hoofdleiding', 'Druk Bronnen', 'Temp Retour Koud', 'Temp Aanvoer Koud', 'Flow Bronpomp'];
   availableUnits: string[] = ['°C', 'm³/h', 'bar', 'kW', 'MWh', 'm³'];
 
-  // CLUSTER TREE
+  // --- CLUSTER TREE ---
   clusterTree: ClusterNode[] = [
     { 
       id: 'C-00', name: 'Campus Drachten', type: 'Campus', parentId: null, scopeId: 'campus', expanded: true,
@@ -957,14 +922,13 @@ scatterChartOptions: any;
   ];
   newCluster: ClusterNode = { id: '', name: '', type: 'Gebouw', parentId: '', scopeId: '' };
 
-  // SETTINGS
+  // --- SETTINGS ---
   reportSchedules: ReportSchedule[] = [ { mRID: 'SCH-001', starttime: '2026-01-01', installation: 'WKO Campus', profile: 'Standaard Analyse', status: true, length: '12 Maanden', emailTemplate: 'Maandrapportage Directie', contactPerson: 'Theun Prins', scheme: 'Maandelijks (1e dag)', addReport: true } ];
   
   newSchedule: ReportSchedule = { mRID: '', starttime: '', installation: 'WKO Campus', profile: 'Standaard Analyse', status: true, length: '', emailTemplate: 'Maandrapportage Directie', contactPerson: 'Theun Prins', scheme: 'Maandelijks', addReport: true };
 
   bindingMode: 'installation' | 'profile' = 'installation';
 
-  // Dropdowns voor installaties (gegroepeerd)
   installationGroups = [
       {
           groupName: '📁 Clusters (Multiple Installations)',
@@ -976,7 +940,6 @@ scatterChartOptions: any;
       }
   ];
 
-  // DATA VOOR DROPDOWNS & CHECKBOXES
   optProfiles = [
       'Mandatory Reporting', 
       'Uitgebreid Technisch', 
@@ -1007,7 +970,7 @@ scatterChartOptions: any;
   optTriggers = ['OnLoad', 'Manual (Click)', 'Data Alert', 'TimeBased', 'OnHover'];
   optVisualizations = ['Campus Overview (Map)', 'Gebouw Schema (P&ID)', 'Energiebalans (Sankey)', 'COP Trendgrafiek', 'Heatmap Bodem'];
 
-  // VISUALIZATION BINDING DATA
+  // --- VISUALIZATION BINDING DATA ---
   visBindings: VisualizationBinding[] = [
       { 
           mRID: 'VIS-101', 
@@ -1032,7 +995,7 @@ scatterChartOptions: any;
       visualizations: []
   };
 
-  // BINDING FUNCTIES
+  // --- BINDING FUNCTIES ---
   openAddBinding() { 
       this.newBinding = { 
           mRID: `VIS-${Math.floor(Math.random() * 1000)}`, 
@@ -1056,7 +1019,6 @@ scatterChartOptions: any;
   }
 
   onScopeModeChange() {
-      // Reset de niet-actieve lijst bij wisselen van modus
       if (this.newBinding.scopeMode === 'profiles') {
           this.newBinding.clusters = [];
       } else {
@@ -1064,7 +1026,7 @@ scatterChartOptions: any;
       }
   }
 
-  // LOGICA
+  // --- LOGICA ---
   
   get activeJaarRapport(): AnalyseData[] {
     if (this.selectedScope.includes('_')) {
@@ -1111,12 +1073,8 @@ scatterChartOptions: any;
     return this.selectedNodeName; 
   }
 
-
   // --- MODULE 1 & 4: RAPPORTAGE DATA ---
 
-  // --- ANALYSE & RAPPORTAGE STATE (AANGEPAST) ---
-  
-  // 1. De Keuzelijsten
   selectedReportType: string = 'Cluster Performance (Buildings)';
   reportTypes: string[] = [
       'Mandatory Reporting', 
@@ -1134,9 +1092,6 @@ scatterChartOptions: any;
       'Afgelopen 5 Jaar'
   ];
 
-  // 2. Data Getters (Deze had je al, maar controleer of ze erin staan)
-  
-  // Data voor 'Cluster Performance'
   get clusterPerformanceData() {
     return [
         { name: 'Gebouw A (Hoofd)', area: 25000, heat: 120, cold: 80, elec: 45000, spf: 4.4, cop: 4.5, weii: 130, co2f: 0.35, co2: 15750 },
@@ -1146,7 +1101,6 @@ scatterChartOptions: any;
     ];
   }
 
-  // Data voor 'Well Field Analysis'
   get wellAnalysisData() {
       return [
           { id: 'Cold Well 1', status: 'Active', flow: 150, press: 1.2, temp: 7.5, cap: 125, dev: 0.0 },
@@ -1156,11 +1110,10 @@ scatterChartOptions: any;
       ];
   }
 
-  // Data voor 'Vergunning'
-get permitData() {
+  get permitData() {
       return [
           { cat: 'Flow Rates', param: 'Max. Hourly Flow', val: 412.5, limit: '1.900 m³/h' },
-          { cat: '',           param: 'Max. Daily Flow', val: 153741, limit: '45.600 m³/d' }, // Let op: De daggrenzen lijken in de bron maataantallen te zijn
+          { cat: '',           param: 'Max. Daily Flow', val: 153741, limit: '45.600 m³/d' },
           { cat: '',           param: 'Max. Monthly Flow', val: 153741.5, limit: '701.538 m³/mo' },
           { cat: '',           param: 'Max. Annual Flow', val: 810123, limit: '4.728.077 m³/yr' },
           { cat: 'Thermal',    param: 'Max. Infiltration Temp', val: 24.0, limit: '25,0 °C' },
@@ -1169,8 +1122,6 @@ get permitData() {
       ];
   }
 
-
-  // Acties
   openModule(moduleName: 'ates' | 'ems') { this.currentView = moduleName; if(moduleName === 'ates') { this.startSimulation(); this.resetView(); } }
   setAtesPage(page: string) { 
     this.activeAtesPage = page; 
@@ -1182,23 +1133,24 @@ get permitData() {
   
   selectScope(scope: any) { this.selectedScope = scope; this.cd.detectChanges(); }
 
- resetView() {
+  resetView() {
     this.selectedScope = 'campus';
     this.selectedNodeName = 'Campus Drachten';
     this.selectedNodeType = 'Campus';
     this.showDataQuality = false; 
     this.cd.detectChanges();
   }
- selectNode(node: ClusterNode) {
+
+  selectNode(node: ClusterNode) {
     this.selectedScope = node.scopeId;
     this.selectedNodeName = node.name;
     this.selectedNodeType = node.type;
-    this.showDataQuality = false; // Reset resultaat
-    // Optioneel: reset naar defaults
+    this.showDataQuality = false;
     this.selectedFrequency = '15 minuten'; 
     this.selectedTimeRange = 'Afgelopen maand';
     this.cd.detectChanges();
   }
+
   toggleNode(node: ClusterNode) { node.expanded = !node.expanded; }
   
   openAddCluster() { this.newCluster = { id: `C-${Math.floor(Math.random()*1000)}`, name: '', type: 'Gebouw', parentId: 'C-00', scopeId: 'new' }; this.isAddingCluster = true; }
@@ -1210,7 +1162,6 @@ get permitData() {
   cancelSchedule() { this.isAddingSchedule = false; }
   deleteSchedule(mRID: string) { if(confirm('Delete?')) { this.reportSchedules = this.reportSchedules.filter(s => s.mRID !== mRID); } }
 
- 
   saveBinding() { 
       if (!this.isBindingValid) return;
       this.visBindings.push({ ...this.newBinding, profiles: [...this.newBinding.profiles], clusters: [...this.newBinding.clusters], visualizations: [...this.newBinding.visualizations] }); 
@@ -1237,18 +1188,14 @@ get permitData() {
     this.isCorrectingIssue = false; if (this.detectedIssues.length === 0) this.isViewingIssues = false;
   }
 
-// --- MOD 4 GRAPH LOGIC (Gecorrigeerd: Reset Axis State) ---
+  // --- MOD 4 GRAPH LOGIC ---
 
   generateMockData(type: string, subType: string = ''): any[] {
     const data: any[] = [];
     const now = new Date().getTime();
     
-    // Histogram: 10 vaste bakjes
-    // Duration: 100 punten om de curve te tekenen
-    // Scatter/Time: 50 punten
     const points = type === 'Histogram' ? 10 : (type === 'DurationCurve' ? 100 : 50); 
 
-    // Tijdelijke opslag voor Duration Curve
     let tempValues: number[] = [];
 
     for (let i = 0; i < points; i++) {
@@ -1260,27 +1207,21 @@ get permitData() {
             data.push([time, parseFloat(val.toFixed(2))]);
         } 
         else if (type === 'XYScatter') {
-            // Temperatuur: -20 tot +30
             const temp = -20 + Math.floor(Math.random() * 51); 
-            // V-vormige energiecurve
             const energy = Math.abs(temp - 15) * 5 + Math.random() * 20; 
             data.push([temp, Math.round(energy)]);
         }
         else if (type === 'DurationCurve') {
-            // Verzamel willekeurige vermogens
             tempValues.push(Math.floor(Math.random() * 8000));
         }
         else if (type === 'Histogram') {
-            // Willekeurige uren per bin
             data.push(Math.floor(Math.random() * 800));
         }
     }
 
     if (type === 'DurationCurve') {
-        // Sorteer van hoog naar laag (TypeScript fix)
         tempValues.sort((a: number, b: number) => b - a);
         
-        // Verdeel over 8760 uur (0 tot 8760)
         tempValues.forEach((val, index) => {
             const hour = Math.round((index / (points - 1)) * 8760);
             data.push([hour, val]);
@@ -1294,14 +1235,12 @@ get permitData() {
     this.selectedGraphType = type;
     if (!this.chartInstance) return;
 
-    // 1. Verwijder OUDE series (Hard Reset)
     while (this.chartInstance.series.length > 0) {
         this.chartInstance.series[0].remove(false);
     }
 
     let chartConfig: any = {};
 
-    // 2. Definieer de SPECIFIEKE instellingen per type
     if (type === 'TimeSeries') {
         chartConfig = {
             chart: { type: 'spline',  },
@@ -1352,13 +1291,13 @@ get permitData() {
                         chart: { type: 'scatter', height: 700 },
                         title: { text: 'Energieverbruik vs. Buitentemperatuur' },
                         xAxis: { 
-                            type: 'linear', // Forceert een normale getallenlijn ipv tijd
+                            type: 'linear',
                             title: { text: 'Buitentemperatuur (°C)' },
-                            labels: { format: '{value}' }, // Zorgt dat er gewoon "10" staat ipv een datum
+                            labels: { format: '{value}' },
                             gridLineWidth: 1,
                             min: undefined,
                             max: undefined,
-                            dateTimeLabelFormats: { month: '%b', year: '%Y' } // Reset eventuele tijd-formaten
+                            dateTimeLabelFormats: { month: '%b', year: '%Y' }
                         },
                         yAxis: { title: { text: 'Energieverbruik (MWh/dag)' }, min: 0 },
                         series: [
@@ -1394,14 +1333,12 @@ get permitData() {
                     };
                     
                     if (this.chartInstance) {
-                        // true, true, true forceert een volledige redraw van de assen
                         this.chartInstance.update(scatterConfig, true, true, true);
                     }
                 }
             });
     }
     else if (type === 'DurationCurve') {
-    // We laden de daggegevens uit de public map
     this.http.get('ATES_Dagtotalen_Met_Temperatuur.csv', { responseType: 'text' })
         .subscribe({
             next: (csvData: string) => {
@@ -1409,7 +1346,6 @@ get permitData() {
                 const heatValues: number[] = [];
                 const coldValues: number[] = [];
 
-                // 1. Verzamel alle dagwaardes (skip header)
                 for (let i = 1; i < lines.length; i++) {
                     const line = lines[i].trim();
                     if (line.length > 0) {
@@ -1418,22 +1354,19 @@ get permitData() {
                             const coldVal = parseFloat(cols[1]);
                             const heatVal = parseFloat(cols[2]);
                             
-                            // Alleen waardes > 0 toevoegen (optioneel, maar gebruikelijk voor duurkromme)
                             if (!isNaN(heatVal)) heatValues.push(heatVal);
                             if (!isNaN(coldVal)) coldValues.push(coldVal);
                         }
                     }
                 }
 
-                // 2. Sorteer beide reeksen onafhankelijk van HOOG naar LAAG
                 heatValues.sort((a, b) => b - a);
                 coldValues.sort((a, b) => b - a);
 
-                // 3. Maak de configuratie
                 const durationConfig: any = {
                     chart: { 
                         type: 'areaspline', 
-                        height: 700, // Lekker hoog zoals afgesproken
+                        height: 700,
                         backgroundColor: '#ffffff'
                     },
                     title: { text: 'Belastingduurkromme Radboudumc (Dagresolutie)' },
@@ -1441,7 +1374,7 @@ get permitData() {
                     xAxis: { 
                         type: 'linear', 
                         title: { text: 'Aantal Dagen (gesorteerd)' },
-                        tickInterval: 50, // Hulplijn elke 50 dagen
+                        tickInterval: 50,
                         min: 1,
                         max: 366
                     },
@@ -1457,21 +1390,21 @@ get permitData() {
                     },
                     plotOptions: {
                         areaspline: {
-                            fillOpacity: 0.35, // Zorgt voor het mooie overlap-effect
+                            fillOpacity: 0.35,
                             lineWidth: 2,
-                            marker: { enabled: false } // Geen bolletjes (te druk bij 366 punten)
+                            marker: { enabled: false }
                         }
                     },
                     series: [
                         { 
                             name: 'Warmtevraag (MWh/dag)', 
                             data: heatValues.map((v, i) => [i + 1, v]), 
-                            color: '#dc2626' // Rood
+                            color: '#dc2626'
                         },
                         { 
                             name: 'Koudevraag (MWh/dag)', 
                             data: coldValues.map((v, i) => [i + 1, v]), 
-                            color: '#2563eb' // Blauw
+                            color: '#2563eb'
                         }
                     ]
                 };
@@ -1482,7 +1415,7 @@ get permitData() {
             },
             error: (err) => console.error('Fout bij laden daggegevens voor duurkromme:', err)
         });
-}
+    }
     else if (type === 'Histogram') {
         chartConfig = {
             chart: { type: 'column' },
@@ -1499,13 +1432,13 @@ get permitData() {
         };
         this.chartInstance.update(chartConfig, true, true, true);
     }
-}
-  // --- AANGEPASTE NGONINIT OM UPDATE CONFLICT TE VOORKOMEN ---
+  }
+
+  // --- NGONINIT ---
   ngOnInit() { 
       this.startSimulation(); 
       this.loadBalanceData();
       setInterval(() => { 
-          // Update getallen voor het dashboard
           const x = (new Date()).getTime(); 
           this.solarPower = parseFloat((45 + Math.random() * 2).toFixed(1)); 
           this.evTotalLoad = parseFloat((40 + Math.random() * 5).toFixed(1)); 
@@ -1524,10 +1457,7 @@ get permitData() {
           }); 
           this.atesTotalFlow = parseFloat(totalFlow.toFixed(1)); 
 
-          // BELANGRIJK: Update de grafiek ALLEEN als we op de 'proces' pagina zijn (Live Trend).
-          // Als we op 'analyse' zijn, mag deze interval de grafiek NIET overschrijven.
           if (this.currentView === 'ates' && this.activeAtesPage === 'proces' && this.chartInstance) { 
-              // Check of de grafiek wel in 'spline' modus staat (veiligheid)
               if(this.chartInstance.series.length > 0 && this.chartInstance.series[0].type === 'spline') {
                   this.chartInstance.series[0].addPoint([x, yWarm], true, true); 
                   if(this.chartInstance.series[1]) this.chartInstance.series[1].addPoint([x, yKoud], true, true); 
@@ -1543,29 +1473,27 @@ get permitData() {
   meldingen = [ { actief: '30-11-2025 00:44:37', loc: 'YP Your Partner', inst: 'CARS 8 Monitor', alarm: 'Too many config...', status: 'Opgeheven', urg: 3 }, { actief: '29-11-2025 11:14:31', loc: 'YP Your Partner', inst: 'CARS 8 Monitor', alarm: 'Rabbit Consumer missing', status: 'Opgeheven', urg: 3 } ];
 
   corrigeerData() { const now = new Date(); if (confirm(`⚠️ Data Validation\n\nDo you want to correct the deviation at ${now.getHours()}:${now.getMinutes()} ?`)) { this.isCorrecting = true; this.cd.detectChanges(); setTimeout(() => { this.dqGaps = 0; this.dqSpikes = 0; this.isCorrecting = false; this.cd.detectChanges(); }, 2000); } }
-pdfConfig = {
+
+  pdfConfig = {
       pdfMaxColumns: 20,
       pdfMaxRows: 1000,
       pdfMaxCharacters: 50,
-      pdfOrientation: 'Landscape' // of 'Portrait'
+      pdfOrientation: 'Landscape'
   };
-
 
   toggleExportMenu() { this.showExportMenu = !this.showExportMenu; }
 
   openExportModal() { 
-      this.showExportMenu = false; // Menu sluiten
-      this.showExportModal = true; // Modal openen
+      this.showExportMenu = false;
+      this.showExportModal = true;
   }
 
-
   genererenRapport() { 
-      this.showExportModal = false; // Sluit modal
+      this.showExportModal = false;
       this.rapportStatus = 'loading'; 
       this.cd.detectChanges(); 
       
       setTimeout(() => { 
-          // Gebruik de oriëntatie uit de config (l = landscape, p = portrait)
           const orientation = this.pdfConfig.pdfOrientation === 'Landscape' ? 'l' : 'p';
           const doc = new jsPDF(orientation); 
           
@@ -1575,12 +1503,10 @@ pdfConfig = {
           doc.setFontSize(16); 
           doc.text('CARS Analyse Rapport', 14, 13); 
           
-          // ... (rest van je bestaande PDF logica hieronder blijft hetzelfde) ...
           doc.setTextColor(0, 0, 0); 
           doc.setFontSize(12); 
           doc.text(`Scope: ${this.scopeTitle}`, 14, 30); 
           
-          // Gebruik autoTable zoals je al deed
           const columns = [ { header: 'Date', dataKey: 'col1' }, { header: 'Onttrokken\n(m3)', dataKey: 'col2' }, { header: 'Ret Koel\n(m3)', dataKey: 'col3' }, { header: 'Ret Warm\n(m3)', dataKey: 'col4' }, { header: 'Ret Tot\n(m3)', dataKey: 'col5' }, { header: 'Max Deb\n(m3/h)', dataKey: 'col6' }, { header: 'Spui\n(m3)', dataKey: 'col7' }, { header: 'Max Tr\n(°C)', dataKey: 'col8' }, { header: 'Tk In\n(°C)', dataKey: 'col9' }, { header: 'Tk Uit\n(°C)', dataKey: 'col10' }, { header: 'Tw In\n(°C)', dataKey: 'col11' }, { header: 'Tw Uit\n(°C)', dataKey: 'col12' }, { header: 'E Koud\n(MWh)', dataKey: 'col13' }, { header: 'E Warm\n(MWh)', dataKey: 'col14' }, { header: 'E Verb\n(MWh)', dataKey: 'col15' }, { header: 'Prod', dataKey: 'col16' } ]; 
           const body = this.activeJaarRapport.map(r => ({ col1: r.datum, col2: r.onttrokken_m3.toLocaleString(), col3: r.retour_koel_m3.toLocaleString(), col4: r.retour_warm_m3.toLocaleString(), col5: r.retour_totaal_m3.toLocaleString(), col6: r.max_debiet_m3h, col7: r.gespuid_m3, col8: r.max_temp_retour, col9: r.gem_temp_ont_koel, col10: r.gem_temp_ret_koel, col11: r.gem_temp_ont_warm, col12: r.gem_temp_ret_warm, col13: r.energie_koude_mwh.toFixed(1), col14: r.energie_warmte_mwh.toFixed(1), col15: r.energie_verbruik_mwh.toFixed(1), col16: r.productiviteit })); 
           autoTable(doc, { columns: columns, body: body, startY: 40, styles: { fontSize: 6, cellPadding: 2, overflow: 'linebreak' }, headStyles: { fillColor: [127, 29, 29] } }); 
@@ -1595,13 +1521,11 @@ pdfConfig = {
 
   startSimulation() { const time = (new Date()).getTime(); if (this.chartOptions.series) { const d1 = [], d2 = []; for(let i=-20; i<=0; i++) { d1.push({x: time+i*1000, y: 14}); d2.push({x: time+i*1000, y: 8}); } (this.chartOptions.series[0] as any).data = d1; (this.chartOptions.series[1] as any).data = d2; } }
 
-// --- ENERGIE BALANS LOGICA (CORRECT GEPLAATST) ---
+  // --- ENERGIE BALANS LOGICA ---
   balanceChartOptions: any;
   balanceData: any[] = [];
 
-
-loadBalanceData() {
-   
+  loadBalanceData() {
     const bestandsNaam = 'test3.csv'; 
 
     this.http.get(bestandsNaam, { responseType: 'text' })
@@ -1609,11 +1533,9 @@ loadBalanceData() {
         next: (data: any) => {
           const lines = data.split(/\r?\n/);
           
-          // 1. Data voor de fijne lijn (Kwartierwaardes)
           const balanceSeries: any[] = [];
           let cumulativeBalance = 0;
 
-          // 2. Data voor de dagstaven (Aggregeren)
           const dailyTotals: { [key: string]: { heat: number, cold: number, timestamp: number } } = {};
 
           for (let i = 1; i < lines.length; i++) {
@@ -1626,24 +1548,16 @@ loadBalanceData() {
                 const coldVal = parseFloat(cols[1]); 
                 const heatVal = parseFloat(cols[2]); 
 
-                // Datum parsen
-                const parts = dateStr.split(/[- :]/); // Split op - of : of spatie
+                const parts = dateStr.split(/[- :]/);
                 const timestamp = new Date(dateStr).getTime();
 
-                // Groeperen per dag (YYYY-MM-DD)
                 const dayKey = dateStr.substring(0, 10);
 
                 if (!isNaN(heatVal) && !isNaN(coldVal) && !isNaN(timestamp)) {
-                    
-                    // A. LIJN (Kwartier data)
-                    // Balance = Warmte - Koude
                     cumulativeBalance += (heatVal - coldVal);
                     balanceSeries.push([timestamp, cumulativeBalance]);
 
-                    // B. STAVEN (Dag optelling)
                     if (!dailyTotals[dayKey]) {
-                        // Maak de dag aan als die nog niet bestaat
-                        // We maken een datum object van middernacht voor de staaf-positie
                         const dayDate = new Date(parts[0] + '-' + parts[1] + '-' + parts[2]);
                         dailyTotals[dayKey] = { 
                             heat: 0, 
@@ -1658,22 +1572,15 @@ loadBalanceData() {
             }
           }
 
-          // 3. Omzetten naar Highcharts format
           const dailyHeatSeries = [];
           const dailyColdSeries = [];
 
           for (const key in dailyTotals) {
               const day = dailyTotals[key];
-              
-              // WARMTE = POSITIEF (Omhoog)
               dailyHeatSeries.push([day.timestamp, day.heat]);
-              
-              // KOUDE = NEGATIEF (Omlaag) - Hier zit de truc!
-              // We zetten een minteken (-) voor day.cold
               dailyColdSeries.push([day.timestamp, -day.cold]);
           }
 
-          // Sorteren op datum
           dailyHeatSeries.sort((a, b) => a[0] - b[0]);
           dailyColdSeries.sort((a, b) => a[0] - b[0]);
           balanceSeries.sort((a: any, b: any) => a[0] - b[0]);
@@ -1690,30 +1597,26 @@ loadBalanceData() {
       title: { text: 'Energiebalans (Dagelijks vs Cumulatief)' },
       xAxis: { 
           type: 'datetime',
-          crosshair: true // Handig lijntje dat de muis volgt
+          crosshair: true
       },
       yAxis: [{ 
-        // AS 0 (Links): Dagelijkse Volumes
         title: { text: 'Dagelijks Volume (MWh)', style: { color: '#333' } },
         labels: { style: { color: '#333' } },
-        // Zorgt dat de 0-lijn duidelijk is
         plotLines: [{ value: 0, width: 2, color: '#000000', zIndex: 10 }] 
       }, { 
-        // AS 1 (Rechts): Cumulatieve Lijn
         title: { text: 'Cumulatieve Balance (MWh)', style: { color: '#16a34a' } },
         labels: { style: { color: '#16a34a' } },
         opposite: true
       }],
       tooltip: { 
           shared: true,
-          // Zorg dat in de tooltip de koude waarde weer positief lijkt (netter voor de gebruiker)
           valueFormatter: function (val: any) {
               return Math.abs(val).toFixed(1); 
           }
       },
       plotOptions: {
           column: { 
-              stacking: 'normal', // Zorgt dat ze netjes ten opzichte van 0 staan
+              stacking: 'normal',
               borderWidth: 0, 
               pointPadding: 0.1 
           } 
@@ -1724,7 +1627,7 @@ loadBalanceData() {
           type: 'column',
           yAxis: 0,
           data: heat,
-          color: '#dc2626', // Rood
+          color: '#dc2626',
           tooltip: { valueSuffix: ' MWh' }
         },
         {
@@ -1732,7 +1635,7 @@ loadBalanceData() {
           type: 'column',
           yAxis: 0,
           data: cold,
-          color: '#2563eb', // Blauw
+          color: '#2563eb',
           tooltip: { valueSuffix: ' MWh' }
         },
         {
@@ -1740,7 +1643,7 @@ loadBalanceData() {
           type: 'spline',
           yAxis: 1,
           data: balance,
-          color: '#16a34a', // Groen
+          color: '#16a34a',
           lineWidth: 2,
           marker: { enabled: false },
           tooltip: { valueSuffix: ' MWh' }
@@ -1749,7 +1652,6 @@ loadBalanceData() {
     };
   }
 
-// Wiskundige functie voor lineaire regressie
   calculateTrendline(data: any[]): any[] {
     if (data.length < 2) return [];
 
@@ -1766,7 +1668,6 @@ loadBalanceData() {
     const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
     const intercept = (sumY - slope * sumX) / n;
 
-    // Bepaal het bereik van de lijn (van koudste naar warmste punt)
     const xMin = Math.min(...data.map(p => p[0]));
     const xMax = Math.max(...data.map(p => p[0]));
 
@@ -1775,6 +1676,5 @@ loadBalanceData() {
       [xMax, slope * xMax + intercept]
     ];
   }
-
 
 }
