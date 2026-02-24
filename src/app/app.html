@@ -1,201 +1,71 @@
-<!-- CARS-stijl overrides -->
-<style>
-  /* ── Sidebar CARS-stijl ── */
-  .sidebar {
-    background: #7f1d1d !important;
-    border-right: none !important;
-  }
-  .menu-item {
-    font-size: 13px !important;
-    font-weight: 400 !important;
-    color: rgba(255,255,255,.8) !important;
-    padding: 9px 16px !important;
-    border-radius: 0 !important;
-    border-left: 3px solid transparent !important;
-    letter-spacing: .01em;
-  }
-  .menu-item:hover {
-    background: rgba(0,0,0,.15) !important;
-    color: #fff !important;
-    border-left-color: #e8a000 !important;
-  }
-  .menu-item.active {
-    background: rgba(0,0,0,.2) !important;
-    color: #fff !important;
-    border-left: 3px solid #e8a000 !important;
-    font-weight: 600 !important;
-  }
-  .back-btn {
-    font-size: 12px !important;
-    color: rgba(255,255,255,.55) !important;
-    letter-spacing: .02em;
-  }
-  .submenu-item {
-    font-size: 12px !important;
-    color: rgba(255,255,255,.65) !important;
-    padding: 7px 16px 7px 28px !important;
-    border-left: 3px solid transparent !important;
-  }
-  .submenu-item.active {
-    color: #fff !important;
-    border-left-color: #e8a000 !important;
-    background: rgba(0,0,0,.15) !important;
-  }
-  .menu-divider {
-    border-color: rgba(255,255,255,.15) !important;
-  }
-  /* ── Header ── */
-  .header {
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    color: #334155 !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-    background: #fff !important;
-    padding: 10px 20px !important;
-  }
-  /* ── Card headers ── */
-  .card-header {
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    text-transform: uppercase !important;
-    letter-spacing: .05em !important;
-    color: #fff !important;
-    background: #7f1d1d !important;
-    padding: 8px 16px !important;
-  }
-  /* ── Toolbar geel ── */
-  .toolbar-yellow {
-    background: #fef3c7 !important;
-    border-bottom: 2px solid #e8a000 !important;
-    padding: 8px 16px !important;
-  }
-  .toolbar-title {
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    color: #7f1d1d !important;
-    text-transform: uppercase !important;
-    letter-spacing: .04em !important;
-  }
-  /* ── Knoppen ── */
-  .btn-cars {
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    letter-spacing: .02em !important;
-    border-radius: 3px !important;
-    padding: 5px 14px !important;
-    text-transform: none !important;
-  }
-  .btn-circle {
-    border-radius: 3px !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    background: #7f1d1d !important;
-    padding: 5px 12px !important;
-  }
-  /* ── EMS kaarten ── */
-  .ems-card {
-    border-radius: 4px !important;
-    border: 1px solid #e2e8f0 !important;
-  }
-  .ems-card.active {
-    border-color: #7f1d1d !important;
-    box-shadow: 0 0 0 2px rgba(127,29,29,.15) !important;
-  }
-  .ems-icon {
-    font-size: 11px !important;
-    font-weight: 800 !important;
-    background: #7f1d1d !important;
-    color: #fff !important;
-    border-radius: 3px !important;
-    padding: 4px 7px !important;
-    letter-spacing: .03em;
-  }
-  /* ── Chips ── */
-  .chip {
-    border-radius: 3px !important;
-    font-size: 11px !important;
-    font-weight: 600 !important;
-  }
-  /* ── Tabellen ── */
-  .report-table th, .analysis-table th {
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: .04em !important;
-  }
-  .report-table td, .analysis-table td {
-    font-size: 12px !important;
-  }
-  /* ── Status indicator EMS ── */
-  .status-indicator.online { background: #16a34a !important; }
-  .status-indicator.warning { background: #e8a000 !important; }
-</style>
 <div class="ems-portal" *ngIf="currentView === 'ems'">
-  <header class="ems-header"><div class="ems-logo" style="font-weight:700; letter-spacing:.5px; font-size:15px;">EMS Platform</div><div class="user-profile"><span>12:45 PM</span><span style="opacity:.4">|</span><span>Jesper1107</span></div></header>
+  <header class="ems-header"><div class="ems-logo">⚡ EMS Platform</div><div class="user-profile"><span>12:45 PM</span><span>|</span><span>👤 Jesper1107</span></div></header>
   <div class="ems-grid-container">
-    <div class="ems-card active" (click)="openModule('ates')"><div class="card-top"><div class="ems-icon">AQ</div><div class="status-indicator online">● Online</div></div><h2>ATES / WKO</h2><p class="subtitle">Aquifer Thermal Energy Storage</p><div class="key-figures"><div class="figure-item"><label>Flow</label><span class="value">{{ atesTotalFlow }}</span></div><div class="figure-item"><label>Status</label><span class="value" style="color: #4ade80;">OK</span></div></div></div>
-    <div class="ems-card"><div class="card-top"><div class="ems-icon">PV</div><div class="status-indicator online">● Online</div></div><h2>Solar PV</h2><p class="subtitle">Rooftop Array</p><div class="key-figures"><div class="figure-item"><label>Output</label><span class="value">{{ solarPower }} kW</span></div></div></div>
-    <div class="ems-card"><div class="card-top"><div class="ems-icon">EV</div><div class="status-indicator online">● Active</div></div><h2>EV Charging</h2><p class="subtitle">Fleet Management</p><div class="key-figures"><div class="figure-item"><label>Load</label><span class="value">{{ evTotalLoad }} kW</span></div></div></div>
-    <div class="ems-card"><div class="card-top"><div class="ems-icon">HV</div><div class="status-indicator warning">● Check</div></div><h2>HVAC</h2><p class="subtitle">Climate Control</p><div class="key-figures"><div class="figure-item"><label>Temp</label><span class="value">{{ indoorTemp }} °C</span></div></div></div>
+    <div class="ems-card active" (click)="openModule('ates')"><div class="card-top"><div class="ems-icon">💧</div><div class="status-indicator online">Online</div></div><h2>ATES / WKO</h2><p class="subtitle">Aquifer Thermal Energy Storage</p><div class="key-figures"><div class="figure-item"><label>Flow</label><span class="value">{{ atesTotalFlow }}</span></div><div class="figure-item"><label>Status</label><span class="value" style="color: #4ade80;">OK</span></div></div></div>
+    <div class="ems-card"><div class="card-top"><div class="ems-icon">☀️</div><div class="status-indicator online">Online</div></div><h2>Solar PV</h2><p class="subtitle">Rooftop Array</p><div class="key-figures"><div class="figure-item"><label>Output</label><span class="value">{{ solarPower }} kW</span></div></div></div>
+    <div class="ems-card"><div class="card-top"><div class="ems-icon">🔌</div><div class="status-indicator online">Active</div></div><h2>EV Charging</h2><p class="subtitle">Fleet Management</p><div class="key-figures"><div class="figure-item"><label>Load</label><span class="value">{{ evTotalLoad }} kW</span></div></div></div>
+    <div class="ems-card"><div class="card-top"><div class="ems-icon">🏢</div><div class="status-indicator warning">Check</div></div><h2>HVAC</h2><p class="subtitle">Climate Control</p><div class="key-figures"><div class="figure-item"><label>Temp</label><span class="value">{{ indoorTemp }} °C</span></div></div></div>
   </div>
 </div>
 
 <div class="app-container" *ngIf="currentView === 'ates'">
   
   <nav class="sidebar">
-    <div class="menu-item back-btn" (click)="openModule('ems')">← Back to EMS</div>
+    <div class="menu-item back-btn" (click)="openModule('ems')">⬅️ Back to EMS</div>
     <div class="menu-divider"></div>
-    <div class="menu-item" [class.active]="activeAtesPage === 'meldingen'" (click)="setAtesPage('meldingen')">Notifications</div>
-    <div class="menu-item" [class.active]="activeAtesPage === 'proces'" (click)="setAtesPage('proces')" style="border-left: 4px solid white;">Process</div>
-    <div class="menu-item" [class.active]="activeAtesPage === 'visualisaties'" (click)="setAtesPage('visualisaties')">Visualisations</div>
-    <div class="menu-item" [class.active]="activeAtesPage === 'analyse'" (click)="setAtesPage('analyse')">Analysis</div>
+    <div class="menu-item" [class.active]="activeAtesPage === 'meldingen'" (click)="setAtesPage('meldingen')">🔔 Notifications</div>
+    <div class="menu-item" [class.active]="activeAtesPage === 'proces'" (click)="setAtesPage('proces')" style="border-left: 4px solid white;">🏭 Process</div>
+    <div class="menu-item" [class.active]="activeAtesPage === 'visualisaties'" (click)="setAtesPage('visualisaties')">📈 Visualisations</div>
+    <div class="menu-item" [class.active]="activeAtesPage === 'analyse'" (click)="setAtesPage('analyse')">📊 Analysis</div>
     
-    <div class="menu-item has-submenu" (click)="toggleReporting()">Reporting <span class="arrow">{{ showReportingMenu ? '▾' : '›' }}</span></div>
+    <div class="menu-item has-submenu" (click)="toggleReporting()">📝 Reporting <span class="arrow">{{ showReportingMenu ? '▼' : '▶' }}</span></div>
     <div class="submenu" *ngIf="showReportingMenu">
-        <div class="submenu-item" [class.active]="activeAtesPage === 'report-schedule'" (click)="setAtesPage('report-schedule')">Schedule</div>
+        <div class="submenu-item" [class.active]="activeAtesPage === 'report-schedule'" (click)="setAtesPage('report-schedule')">📅 Schedule</div>
     </div>
 
-    <div class="menu-item has-submenu" (click)="toggleSettings()">Settings <span class="arrow">{{ showSettingsMenu ? '▾' : '›' }}</span></div>
+    <div class="menu-item has-submenu" (click)="toggleSettings()">⚙️ Settings <span class="arrow">{{ showSettingsMenu ? '▼' : '▶' }}</span></div>
     <div class="submenu" *ngIf="showSettingsMenu">
         <div class="submenu-item" [class.active]="activeAtesPage === 'instellingen'" (click)="setAtesPage('instellingen')">General</div>
-        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-cluster'" (click)="setAtesPage('settings-cluster')">Cluster Management</div>
-        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-visualisation'" (click)="setAtesPage('settings-visualisation')">Visualisations</div>
-        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-validation'" (click)="setAtesPage('settings-validation')">Validation Rules</div>
-        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-history'" (click)="setAtesPage('settings-history')">Modification History</div>
-        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-contact'" (click)="setAtesPage('settings-contact')">Contact Persons</div>
-        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-template'" (click)="setAtesPage('settings-template')">Templates</div>
+        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-cluster'" (click)="setAtesPage('settings-cluster')">🗂️ Cluster Management (Mod 2)</div>
+        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-visualisation'" (click)="setAtesPage('settings-visualisation')">🖼️ Visualisations (Mod 3)</div>
+        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-validation'" (click)="setAtesPage('settings-validation')">📏 Validation Rules (Mod 4)</div>
+        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-history'" (click)="setAtesPage('settings-history')">📜 Modification History (Mod 4)</div>
+        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-contact'" (click)="setAtesPage('settings-contact')">👥 Contact Persons</div>
+        <div class="submenu-item" [class.active]="activeAtesPage === 'settings-template'" (click)="setAtesPage('settings-template')">📧 Templates</div>
     </div>
 
-    <div class="menu-item" [class.active]="activeAtesPage === 'service'" (click)="setAtesPage('service')">Service</div>
-    <div class="menu-item" [class.active]="activeAtesPage === 'documentatie'" (click)="setAtesPage('documentatie')">Documentation</div>
+    <div class="menu-item" [class.active]="activeAtesPage === 'service'" (click)="setAtesPage('service')">🔧 Service</div>
+    <div class="menu-item" [class.active]="activeAtesPage === 'documentatie'" (click)="setAtesPage('documentatie')">ℹ️ Documentation</div>
   </nav>
 
   <main class="main-content">
     <header class="header">
+      <span style="color:#7f1d1d; font-size:18px; margin-right:8px;">☁️</span>
       Process - YP Your Partner - WKO Installation Type 1
       <span class="chip" *ngIf="activeAtesPage === 'proces'">View: <strong>{{ scopeTitle }}</strong></span>
-      <div style="margin-left: auto;">Jesper1107</div>
+      <div style="margin-left: auto;">👤 Jesper1107</div>
     </header>
 
     <div class="dashboard-content" *ngIf="activeAtesPage === 'proces'">
       <div class="top-row" style="height: 400px;">
         
         <div class="card" style="width: 300px; display:flex; flex-direction:column;">
-          <div class="card-header"><span>Cluster & Installations</span></div>
+          <div class="card-header"><span>🗂️ Cluster & Installations</span></div>
           <div style="flex:1; overflow-y:auto; padding: 10px; background: #f8fafc;">
              <div *ngFor="let node of clusterTree" style="font-size:12px; margin-bottom: 5px;">
                  <div style="padding:4px; cursor:pointer;" (click)="toggleNode(node)">
-                     <span style="color:#666; width:15px; display:inline-block;">{{ node.expanded ? '▾' : '›' }}</span> 
+                     <span style="color:#666; width:15px; display:inline-block;">{{ node.expanded ? '▼' : '▶' }}</span> 
                      <span style="font-weight:bold; color:#7f1d1d;" (click)="selectNode(node); $event.stopPropagation()">{{ node.name }}</span>
                  </div>
                  <div *ngIf="node.expanded && node.children" style="padding-left:15px; border-left: 1px solid #e2e8f0; margin-left: 7px;">
                      <div *ngFor="let child of node.children">
                          <div style="padding:4px; cursor:pointer;" (click)="toggleNode(child)">
-                             <span style="color:#666; width:15px; display:inline-block;">{{ (child.children && child.children.length > 0) ? (child.expanded ? '▾' : '›') : '·' }}</span>
+                             <span style="color:#666; width:15px; display:inline-block;">{{ (child.children && child.children.length > 0) ? (child.expanded ? '▼' : '▶') : '•' }}</span>
                              <span style="font-weight:600; color:#b91c1c;" (click)="selectNode(child); $event.stopPropagation()">{{ child.name }}</span>
                          </div>
                          <div *ngIf="child.expanded && child.children" style="padding-left:20px; border-left: 1px solid #e2e8f0; margin-left: 7px;">
                              <div *ngFor="let leaf of child.children" style="padding:3px 4px; cursor:pointer; color:#1e3a8a; display:flex; align-items:center;" (click)="selectNode(leaf)">
-                                 <span style="margin-right:5px; color:#64748b;">■</span> {{ leaf.name }}
+                                 <span style="margin-right:5px;">⚙️</span> {{ leaf.name }}
                              </div>
                          </div>
                      </div>
@@ -205,7 +75,7 @@
         </div>
 
         <div class="card" style="flex:1; position: relative;">
-          <div class="card-header"><span>Visualisation: {{ selectedNodeName }}</span><button *ngIf="selectedScope !== 'campus'" class="btn-cars" (click)="resetView()" style="padding: 4px 8px; font-size: 11px;">← Back</button></div>
+          <div class="card-header"><span>🗺️ Visualisation: {{ selectedNodeName }}</span><button *ngIf="selectedScope !== 'campus'" class="btn-cars" (click)="resetView()" style="padding: 4px 8px; font-size: 11px;">⬅️ Back</button></div>
           <div class="image-container" style="flex: 1; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
               <ng-container *ngIf="selectedNodeType === 'Campus'">
                   <img src="campus.png" onError="this.src='https://placehold.co/600x400?text=Campus+Overzicht'" alt="WKO Overview" style="max-width: 100%; max-height: 350px; object-fit: contain;">
@@ -228,7 +98,7 @@
 
       <div class="card full-width">
         <div class="card-header">
-            <span>Analysis & Reporting</span>
+            <span>📈 Analysis & Reporting </span>
             
             <div style="margin-left: auto; display: flex; gap: 15px; align-items: center;">
                 
@@ -247,7 +117,7 @@
                 </div>
 
                 <div class="toolbar-icons" style="position: relative; margin-top: 14px;">
-                    <button class="icon-btn" (click)="toggleExportMenu()" style="font-weight:bold; font-size:16px; letter-spacing:1px;">···</button>
+                    <button class="icon-btn" (click)="toggleExportMenu()" style="font-weight:bold; font-size:16px;">⋮</button>
                     
                     <div class="dropdown-menu" *ngIf="showExportMenu">
                         <div class="menu-item disabled">Create Profile</div>
@@ -316,7 +186,7 @@
 
     <div class="card full-width" style="margin-top: 15px;" *ngIf="balanceChartOptions && activeAtesPage === 'proces'">
         <div class="card-header">
-            <span>Energy Balance Monitor</span>
+            <span>⚖️ Energy Balance Monitor</span>
         </div>
         <div style="padding: 15px;">
            <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">
@@ -333,7 +203,7 @@
       <!-- ═══════════════ DATA KWALITEIT MODULE ═══════════════ -->
       <div class="card full-width" style="margin-top:15px;" *ngIf="activeAtesPage === 'proces'">
         <div class="card-header">
-          <span>Data Quality — Module 4</span>
+          <span>🛡️ Data Quality — Module 4</span>
           <div style="margin-left:auto; font-size:11px; color:#94a3b8;" *ngIf="showDataQuality">
             {{ selectedDQVariable }} &nbsp;·&nbsp; {{ selectedTimeRange }}
           </div>
@@ -355,8 +225,8 @@
             </select>
           </div>
           <div style="display:flex; gap:8px; margin-top:18px;">
-            <button class="btn-cars" (click)="calculateDQ()" style="padding:0 18px; height:38px;">Run Quality Check</button>
-            <button *ngIf="showDataQuality" class="btn-cars" style="background:#94a3b8; height:38px; padding:0 12px;" (click)="showDataQuality=false">Reset</button>
+            <button class="btn-cars" (click)="calculateDQ()" style="padding:0 18px; height:38px;">🔍 Quality Report</button>
+            <button *ngIf="showDataQuality" class="btn-cars" style="background:#94a3b8; height:38px; padding:0 12px;" (click)="showDataQuality=false">↩ Reset</button>
           </div>
         </div>
 
@@ -367,7 +237,7 @@
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; border-bottom:1px solid #e2e8f0;">
             
             <div style="padding:18px 20px; border-right:1px solid #e2e8f0; text-align:center;">
-              <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;">Completeness</div>
+              <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;">✅ Completeness</div>
               <div style="font-size:34px; font-weight:800;" [style.color]="qualityReport.completeness>=95?'#16a34a':qualityReport.completeness>=80?'#ca8a04':'#dc2626'">
                 {{ qualityReport.completeness }}%
               </div>
@@ -375,7 +245,7 @@
             </div>
 
             <div style="padding:18px 20px; border-right:1px solid #e2e8f0; text-align:center;">
-              <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;">Validity</div>
+              <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;">📏 Validity</div>
               <div style="font-size:34px; font-weight:800;" [style.color]="qualityReport.validity>=95?'#16a34a':qualityReport.validity>=80?'#ca8a04':'#dc2626'">
                 {{ qualityReport.validity }}%
               </div>
@@ -383,7 +253,7 @@
             </div>
 
             <div style="padding:18px 20px; border-right:1px solid #e2e8f0; text-align:center;">
-              <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;">Accuracy</div>
+              <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;">🎯 Accuracy</div>
               <div style="font-size:34px; font-weight:800;" [style.color]="qualityReport.accuracyScore>=95?'#16a34a':qualityReport.accuracyScore>=80?'#ca8a04':'#dc2626'">
                 {{ qualityReport.accuracyScore }}%
               </div>
@@ -393,7 +263,7 @@
             <div style="padding:18px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
               <button class="btn-cars" style="background:#7f1d1d; padding:10px 18px; font-size:13px; white-space:nowrap;"
                       (click)="openIssueList()">
-                Correct &nbsp;<span style="background:rgba(255,255,255,.25); border-radius:10px; padding:1px 8px; font-weight:800;">{{ detectedIssues.length }}</span>
+                🛠️ Correct &nbsp;<span style="background:rgba(255,255,255,.25); border-radius:10px; padding:1px 8px; font-weight:800;">{{ detectedIssues.length }}</span>
               </button>
               <div style="font-size:10px; color:#94a3b8;">{{ detectedIssues.length }} issue(s) found</div>
             </div>
@@ -402,7 +272,7 @@
 
           <!-- Issues samenvatting badge-balk -->
           <div *ngIf="detectedIssues.length > 0" style="padding:8px 20px; background:#fefce8; border-bottom:1px solid #fde68a; display:flex; gap:12px; align-items:center; font-size:12px; flex-wrap:wrap;">
-            <span style="font-weight:700; color:#92400e;">Issues found</span>
+            <span style="font-weight:700; color:#92400e;">⚠️ Issues found</span>
             <span class="chip" style="background:#fee2e2; color:#b91c1c; font-size:11px;">
               Validity: {{ detectedIssues.length > 0 ? (detectedIssues.length) : 0 }}
             </span>
@@ -412,15 +282,15 @@
             <span class="chip" style="background:#f3e8ff; color:#6b21a8; font-size:11px;">
               Accuracy: 2
             </span>
-            <span style="margin-left:auto; color:#78350f; font-size:11px; cursor:pointer; text-decoration:underline;" (click)="openIssueList()">View all</span>
+            <span style="margin-left:auto; color:#78350f; font-size:11px; cursor:pointer; text-decoration:underline;" (click)="openIssueList()">View all →</span>
           </div>
 
         </div>
       </div>
 
       <div class="top-row" style="height: 300px; margin-top:15px;">
-        <div class="card" style="flex:1;"><div class="card-header"><span>SCADA Live</span></div><div class="scada-container" style="flex:1; padding-top:20px;"><div class="bron-unit" *ngFor="let bron of bronnen"><div class="sensor-box">{{bron.temp}}°C</div><div class="pipe-visual" [ngClass]="bron.type"></div></div></div></div>
-        <div class="card" style="flex:1;"><div class="card-header"><span>Real-time Trend</span></div><div style="padding:10px;"><highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions" [callbackFunction]="chartCallback" style="width:100%; height:250px; display:block;"></highcharts-chart></div></div>
+        <div class="card" style="flex:1;"><div class="card-header"><span>🎛️ SCADA Live</span></div><div class="scada-container" style="flex:1; padding-top:20px;"><div class="bron-unit" *ngFor="let bron of bronnen"><div class="sensor-box">{{bron.temp}}°C</div><div class="pipe-visual" [ngClass]="bron.type"></div></div></div></div>
+        <div class="card" style="flex:1;"><div class="card-header"><span>📈 Real-time Trend</span></div><div style="padding:10px;"><highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions" [callbackFunction]="chartCallback" style="width:100%; height:250px; display:block;"></highcharts-chart></div></div>
       </div>
 
     </div><!-- einde dashboard-content proces -->
@@ -428,7 +298,7 @@
     <div class="dashboard-content" *ngIf="activeAtesPage === 'analyse'">
         <div class="card full-width" style="height:100%;">
             <div class="card-header">
-                <span>Extended Analysis</span>
+                <span>📊 Uitgebreide Analyse</span>
                 <div style="margin-left:auto; display:flex; gap:10px;">
                     <select [(ngModel)]="selectedProfile" style="padding:5px;"><option *ngFor="let p of optProfiles">{{p}}</option></select>
                     <div style="display:flex; border:1px solid #ccc; border-radius:4px;">
@@ -446,7 +316,7 @@
                         <button class="btn-cars" [class.active]="selectedGraphType==='XYScatter'" (click)="setGraphType('XYScatter')">XY Scatter</button>
                         <button class="btn-cars" [class.active]="selectedGraphType==='DurationCurve'" (click)="setGraphType('DurationCurve')">Duration</button>
                         <button class="btn-cars" [class.active]="selectedGraphType==='Histogram'" (click)="setGraphType('Histogram')">Histogram</button>
-                        <button class="btn-cars" [class.active]="selectedGraphType==='DataTable'" (click)="selectedGraphType='DataTable'" style="background:#1e3a8a; color:#fff;" [style.opacity]="selectedGraphType==='DataTable'?'1':'0.7'">Table</button>
+                        <button class="btn-cars" [class.active]="selectedGraphType==='DataTable'" (click)="selectedGraphType='DataTable'" style="background:#1e3a8a; color:#fff;" [style.opacity]="selectedGraphType==='DataTable'?'1':'0.7'">📋 Tabel</button>
                     </div>
                 </div>
                 <div style="margin-top:20px;" *ngIf="selectedGraphType !== 'DataTable'">
@@ -463,7 +333,7 @@
 
                   <!-- ── Laadpaneel (voor eerste gebruik) ── -->
                   <div *ngIf="!dqTableLoaded && !dqTableLoading" style="padding:32px; text-align:center; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px;">
-                    <div style="font-size:13px; font-weight:700; color:#7f1d1d; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Data Quality Analysis</div>
+                    <div style="font-size:28px; margin-bottom:10px;">📂</div>
                     <div style="font-weight:600; color:#1e293b; margin-bottom:6px;">ATES Daily Totals — Quality Analysis</div>
                     <div style="font-size:12px; color:#64748b; margin-bottom:16px;">
                       Load <strong>ATES_Dagtotalen_RAW_Ongecorrigeerd.csv</strong> and analyse for Completeness, Validity and Accuracy.<br>
@@ -481,11 +351,11 @@
                       </label>
                       <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer; padding:5px 10px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px;">
                         <input type="radio" [checked]="dqMode==='energie'" (change)="dqMode='energie'">
-                        Energy from wells (quarter-hourly)
+                        ⚡ Energy from wells (quarter-hourly)
                       </label>
                       <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer; padding:5px 10px; background:#fefce8; border:1px solid #fde68a; border-radius:6px;">
                         <input type="radio" [checked]="dqMode==='demo'" (change)="dqMode='demo'">
-                        Example dataset — Missing + Accumulation
+                        📋 Example dataset — Missing + Accumulation
                       </label>
                     </div>
                     <!-- Instellingen per modus -->
@@ -496,14 +366,14 @@
                     </div>
                     <button class="btn-cars" style="padding:8px 24px; font-size:13px; background:#1e3a8a;"
                             (click)="dqMode==='demo' ? loadDemoData() : dqMode==='energie' ? loadEnergieData() : loadRawDqData()">
-                      Analyse Data
+                      🔍 Analyse data
                     </button>
-                    <div *ngIf="dqTableError" style="margin-top:12px; color:#dc2626; font-size:12px;">{{ dqTableError }}</div>
+                    <div *ngIf="dqTableError" style="margin-top:12px; color:#dc2626; font-size:12px;">⚠️ {{ dqTableError }}</div>
                   </div>
 
                   <!-- ── Laadspinner ── -->
                   <div *ngIf="dqTableLoading" style="padding:40px; text-align:center; color:#64748b;">
-                    
+                    <div style="font-size:24px; margin-bottom:8px;">⏳</div>
                     Analysing…
                   </div>
 
@@ -558,10 +428,10 @@
                           <input type="radio" [checked]="dqMode==='cold'" (change)="dqMode='cold'; dqColHeat=false; loadRawDqData()"> Cold
                         </label>
                         <label style="display:flex; align-items:center; gap:4px; cursor:pointer; padding:2px 6px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:4px;">
-                          <input type="radio" [checked]="dqMode==='energie'" (change)="dqMode='energie'; loadEnergieData()"> Energy
+                          <input type="radio" [checked]="dqMode==='energie'" (change)="dqMode='energie'; loadEnergieData()"> ⚡ Energy
                         </label>
                         <label style="display:flex; align-items:center; gap:4px; cursor:pointer; padding:2px 6px; background:#fefce8; border:1px solid #fde68a; border-radius:4px;">
-                          <input type="radio" [checked]="dqMode==='demo'" (change)="dqMode='demo'; loadDemoData()"> Example
+                          <input type="radio" [checked]="dqMode==='demo'" (change)="dqMode='demo'; loadDemoData()"> 📋 Example
                         </label>
                       </div>
                       <!-- Teller -->
@@ -572,13 +442,13 @@
                       <div style="margin-left:auto; display:flex; gap:8px;">
                         <button class="btn-cars" style="padding:4px 12px; font-size:12px; background:#64748b;"
                                 (click)="dqTableLoaded=false; realDqRows=[]">
-                          Reset
+                          ↩ Reset
                         </button>
                         <button class="btn-cars" style="padding:4px 12px; font-size:12px; background:#7f1d1d;"
                                 (click)="openTableRowCorrection(selectedTableRows[0])"
                                 [disabled]="selectedTableRows.length === 0"
                                 [style.opacity]="selectedTableRows.length > 0 ? '1' : '0.4'">
-                          Correct ({{ selectedTableRows.length }})
+                          🔧 Correct ({{ selectedTableRows.length }})
                         </button>
                       </div>
                     </div>
@@ -596,7 +466,7 @@
                       <table class="report-table" style="width:100%; font-size:12px;">
                         <thead style="position:sticky; top:0; z-index:2;">
                           <tr style="background:#1e3a8a; color:white;">
-                            <th style="width:34px; text-align:center;"></th>
+                            <th style="width:34px; text-align:center;">☑</th>
                             <th style="width:110px;">Date</th>
                             <th style="width:100px; text-align:right;">Value (m³)</th>
                             <th style="width:90px; text-align:center;">Flag</th>
@@ -654,7 +524,7 @@
             </div>
 
             <div *ngIf="analysisMode==='Reporting'" style="padding:20px;">
-                <h3>Multi-Installation Report: {{ selectedProfile }}</h3>
+                <h3>🏢 Multi-Installation Report: {{ selectedProfile }}</h3>
                 <p>Compare performance of all installations within this cluster.</p>
                 <table class="report-table" style="margin-top:20px;">
                     <thead><tr style="background:#7f1d1d; color:white;"><th>Building</th><th>Total Flow (m³)</th><th>Energy (MWh)</th><th>SPF</th></tr></thead>
@@ -664,11 +534,11 @@
         </div>
     </div>
 
-    <div class="dashboard-content" *ngIf="activeAtesPage === 'settings-cluster'"><div class="toolbar-yellow"><div class="toolbar-title">Cluster Beheer</div><button class="btn-circle" (click)="openAddCluster()">+</button></div><div class="card"><p style="padding:20px;">Tree Structure Management...</p></div></div>
+    <div class="dashboard-content" *ngIf="activeAtesPage === 'settings-cluster'"><div class="toolbar-yellow"><div class="toolbar-title">🗂️ Cluster Beheer</div><button class="btn-circle" (click)="openAddCluster()">➕</button></div><div class="card"><p style="padding:20px;">Tree Structure Management...</p></div></div>
     <div class="dashboard-content" *ngIf="activeAtesPage === 'report-schedule'">
         <div class="toolbar-yellow">
-            <div class="toolbar-title">Report Schedule</div>
-            <button class="btn-circle" (click)="openAddSchedule()">+ New Schedule</button>
+            <div class="toolbar-title">📅 Report Schedule</div>
+            <button class="btn-circle" (click)="openAddSchedule()">➕ New Schedule</button>
         </div>
         <div class="card full-width" style="margin-top:0; border-top:none;">
             <div class="table-container">
@@ -682,7 +552,7 @@
                             <th>Schedule</th>
                             <th>Recipient</th>
                             <th>Duration</th>
-                            <th>● Active</th>
+                            <th>Active</th>
                             <th>PDF</th>
                             <th>Actions</th>
                         </tr>
@@ -697,20 +567,20 @@
                             <td>{{ s.contactPerson }}</td>
                             <td>{{ s.length }}</td>
                             <td style="text-align:center;">
-                                <span *ngIf="s.status" style="color:#16a34a; font-size:12px; font-weight:700;">●</span>
-                                <span *ngIf="!s.status" style="color:#cbd5e1; font-size:12px; font-weight:700;">○</span>
+                                <span *ngIf="s.status" style="color:#16a34a; font-size:16px;">✅</span>
+                                <span *ngIf="!s.status" style="color:#94a3b8; font-size:16px;">⭕</span>
                             </td>
                             <td style="text-align:center;">
-                                <span *ngIf="s.addReport" style="color:#2563eb; font-size:11px;">PDF</span>
+                                <span *ngIf="s.addReport" style="color:#2563eb; font-size:16px;">📎</span>
                                 <span *ngIf="!s.addReport" style="color:#94a3b8;">—</span>
                             </td>
                             <td style="text-align:center;">
-                                <button style="background:none; border:none; cursor:pointer; font-size:16px;" (click)="deleteSchedule(s.mRID)" title="Delete" style="font-size:13px; color:#7f1d1d; font-weight:700;">✕</button>
+                                <button style="background:none; border:none; cursor:pointer; font-size:16px;" (click)="deleteSchedule(s.mRID)" title="Delete">🗑️</button>
                             </td>
                         </tr>
                         <tr *ngIf="reportSchedules.length === 0">
                             <td colspan="10" style="text-align:center; color:#94a3b8; padding:30px; font-style:italic;">
-                                No schedules. Click + to add a schedule.
+                                No schedules. Click ➕ to add a schedule.
                             </td>
                         </tr>
                     </tbody>
@@ -720,8 +590,8 @@
     </div>
     <div class="dashboard-content" *ngIf="activeAtesPage === 'settings-visualisation'">
         <div class="toolbar-yellow">
-            <div class="toolbar-title">Visualisation Bindings</div>
-            <button class="btn-circle" (click)="openAddBinding()">+ New Binding</button>
+            <div class="toolbar-title">🖼️ Visualisation Bindings</div>
+            <button class="btn-circle" (click)="openAddBinding()">➕ New Binding</button>
         </div>
         <div class="card full-width" style="margin-top:0; border-top:none;">
             <div class="table-container">
@@ -745,8 +615,8 @@
                             <td><span class="chip" style="background:#f0fdf4; color:#166534; font-size:11px;">{{ v.trigger }}</span></td>
                             <td style="text-align:center; font-size:12px;">{{ v.refreshRate }}s</td>
                             <td style="text-align:center;">
-                                <span *ngIf="v.scopeMode==='profiles'" style="background:#f3e8ff; color:#6b21a8; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap;">Profile</span>
-                                <span *ngIf="v.scopeMode==='clusters'" style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap;">Cluster</span>
+                                <span *ngIf="v.scopeMode==='profiles'" style="background:#f3e8ff; color:#6b21a8; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap;">📋 Profiel</span>
+                                <span *ngIf="v.scopeMode==='clusters'" style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap;">🗂️ Cluster</span>
                                 <span *ngIf="!v.scopeMode" style="color:#94a3b8; font-size:11px; font-style:italic;">—</span>
                             </td>
                             <td>
@@ -768,12 +638,12 @@
                                 </div>
                             </td>
                             <td style="text-align:center;">
-                                <button style="background:none; border:none; cursor:pointer; font-size:16px;" (click)="deleteBinding(v.mRID)" title="Delete" style="font-size:13px; color:#7f1d1d; font-weight:700;">✕</button>
+                                <button style="background:none; border:none; cursor:pointer; font-size:16px;" (click)="deleteBinding(v.mRID)" title="Delete">🗑️</button>
                             </td>
                         </tr>
                         <tr *ngIf="visBindings.length === 0">
                             <td colspan="8" style="text-align:center; color:#94a3b8; padding:30px; font-style:italic;">
-                                No bindings configured. Click + to add a binding.
+                                No bindings configured. Click ➕ to add a binding.
                             </td>
                         </tr>
                     </tbody>
@@ -784,7 +654,7 @@
 
     <div class="modal-overlay" *ngIf="isAddingSchedule">
         <div class="modal-card">
-            <div class="modal-header"><span>+ New Report Schedule</span></div>
+            <div class="modal-header"><span>➕ New Report Schedule</span></div>
             <div class="modal-body">
                 <div class="form-group"><label>Start Date</label><input type="date" [(ngModel)]="newSchedule.starttime"></div>
                 <div class="form-group">
@@ -814,7 +684,7 @@
 
     <div class="modal-overlay" *ngIf="isAddingBinding">
         <div class="modal-card" style="width:580px; max-height:92vh; overflow-y:auto;">
-            <div class="modal-header"><span>New Visualisation Binding</span></div>
+            <div class="modal-header"><span>🔗 New Visualisation Binding</span></div>
             <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
 
                 <!-- Basis: mRID + Refresh -->
@@ -844,20 +714,20 @@
                 <!-- Verplicht: Visualisaties (multi-select dropdown) -->
                 <div>
                     <label style="font-size:11px; font-weight:700; color:#374151; text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:6px;">
-                        Visualisation(s) <span style="color:#dc2626;">*</span>
+                        📊 Visualisation(s) <span style="color:#dc2626;">*</span>
                         <span style="color:#94a3b8; font-weight:400; text-transform:none; margin-left:4px;">({{ newBinding.visualizations.length }} selected — Ctrl/Cmd for multiple)</span>
                     </label>
                     <select multiple [(ngModel)]="newBinding.visualizations"
                             style="width:100%; height:120px; padding:4px; border-radius:6px; font-size:13px;" [style.border]="newBinding.visualizations.length === 0 ? '2px solid #fca5a5' : '2px solid #bbf7d0'">
                         <option *ngFor="let vis of availableVisualizations" [value]="vis">{{ vis }}</option>
                     </select>
-                    <p *ngIf="newBinding.visualizations.length === 0" style="color:#dc2626; font-size:11px; margin-top:3px;">Select at least one visualisation.</p>
+                    <p *ngIf="newBinding.visualizations.length === 0" style="color:#dc2626; font-size:11px; margin-top:3px;">⚠️ Select at least one visualisation.</p>
                 </div>
 
                 <!-- Scope modus toggle -->
                 <div>
                     <label style="font-size:11px; font-weight:700; color:#374151; text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:8px;">
-                        Link via <span style="color:#dc2626;">*</span>
+                        🔗 Link via <span style="color:#dc2626;">*</span>
                     </label>
                     <div style="display:flex; border:1px solid #d1d5db; border-radius:8px; overflow:hidden; width:fit-content;">
                         <button type="button"
@@ -865,14 +735,14 @@
                                 style="padding:8px 20px; font-size:12px; font-weight:600; cursor:pointer; border:none; transition:all .15s;"
                                 [style.background]="newBinding.scopeMode==='profiles' ? '#7c3aed' : '#f8fafc'"
                                 [style.color]="newBinding.scopeMode==='profiles' ? '#fff' : '#64748b'">
-                            Profile(s)
+                            📋 Profile(s)
                         </button>
                         <button type="button"
                                 (click)="newBinding.scopeMode='clusters'; newBinding.profiles=[]"
                                 style="padding:8px 20px; font-size:12px; font-weight:600; cursor:pointer; border:none; border-left:1px solid #d1d5db; transition:all .15s;"
                                 [style.background]="newBinding.scopeMode==='clusters' ? '#b45309' : '#f8fafc'"
                                 [style.color]="newBinding.scopeMode==='clusters' ? '#fff' : '#64748b'">
-                            Cluster(s)
+                            🗂️ Cluster(s)
                         </button>
                     </div>
                 </div>
@@ -880,33 +750,33 @@
                 <!-- Profiel multi-select (zichtbaar als mode = profiles) -->
                 <div *ngIf="newBinding.scopeMode==='profiles'">
                     <label style="font-size:11px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:6px;">
-                        Profile(s) <span style="color:#dc2626;">*</span>
+                        📋 Profile(s) <span style="color:#dc2626;">*</span>
                         <span style="color:#94a3b8; font-weight:400; text-transform:none; margin-left:4px;">({{ newBinding.profiles.length }} selected — Ctrl/Cmd for multiple)</span>
                     </label>
                     <select multiple [(ngModel)]="newBinding.profiles"
                             style="width:100%; height:140px; padding:4px; border-radius:6px; font-size:13px;" [style.border]="newBinding.profiles.length === 0 ? '2px solid #fca5a5' : '2px solid #e9d5ff'">
                         <option *ngFor="let p of optProfiles" [value]="p">{{ p }}</option>
                     </select>
-                    <p *ngIf="newBinding.profiles.length === 0" style="color:#dc2626; font-size:11px; margin-top:3px;">Select at least one profile.</p>
+                    <p *ngIf="newBinding.profiles.length === 0" style="color:#dc2626; font-size:11px; margin-top:3px;">⚠️ Select at least one profile.</p>
                 </div>
 
                 <!-- Cluster multi-select (zichtbaar als mode = clusters) -->
                 <div *ngIf="newBinding.scopeMode==='clusters'">
                     <label style="font-size:11px; font-weight:700; color:#b45309; text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:6px;">
-                        Cluster(s) <span style="color:#dc2626;">*</span>
+                        🗂️ Cluster(s) <span style="color:#dc2626;">*</span>
                         <span style="color:#94a3b8; font-weight:400; text-transform:none; margin-left:4px;">({{ newBinding.clusters.length }} selected — Ctrl/Cmd for multiple)</span>
                     </label>
                     <select multiple [(ngModel)]="newBinding.clusters"
                             style="width:100%; height:140px; padding:4px; border-radius:6px; font-size:13px;" [style.border]="newBinding.clusters.length === 0 ? '2px solid #fca5a5' : '2px solid #fde68a'">
                         <option *ngFor="let c of clusterOptions" [value]="c">{{ c }}</option>
                     </select>
-                    <p *ngIf="newBinding.clusters.length === 0" style="color:#dc2626; font-size:11px; margin-top:3px;">Select at least one cluster.</p>
+                    <p *ngIf="newBinding.clusters.length === 0" style="color:#dc2626; font-size:11px; margin-top:3px;">⚠️ Select at least one cluster.</p>
                 </div>
 
                 <!-- Samenvatting validatie -->
                 <div *ngIf="!isBindingValid"
                      style="padding:10px 14px; background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; font-size:12px; color:#92400e; display:flex; align-items:center; gap:8px;">
-                    Please fill in all required fields: at least one visualisation and at least one {{ newBinding.scopeMode === 'profiles' ? 'profile' : 'cluster' }}.
+                    ⚠️ Please fill in all required fields: at least one visualisation and at least one {{ newBinding.scopeMode === 'profiles' ? 'profile' : 'cluster' }}.
                 </div>
 
             </div>
@@ -917,7 +787,7 @@
                         [style.opacity]="isBindingValid ? '1' : '0.45'"
                         [style.cursor]="isBindingValid ? 'pointer' : 'not-allowed'"
                         (click)="saveBinding()">
-                    Save Binding
+                    ✅ Save Binding
                 </button>
             </div>
         </div>
@@ -927,7 +797,7 @@
     <div class="modal-overlay" *ngIf="isViewingIssues">
       <div class="modal-card" style="width:780px; max-height:85vh; overflow-y:auto;">
         <div class="modal-header">
-          <span>Data Issues — {{ selectedDQVariable }}</span>
+          <span>🛠️ Data Issues — {{ selectedDQVariable }}</span>
           <button (click)="closeIssueList()" style="background:none; border:none; cursor:pointer; font-size:18px; color:#fff; margin-left:auto;">✕</button>
         </div>
         <div class="modal-body" style="padding:0;">
@@ -975,7 +845,7 @@
               </tr>
               <tr *ngIf="detectedIssues.length === 0">
                 <td colspan="7" style="text-align:center; padding:30px; color:#94a3b8; font-style:italic;">
-                  No issues found
+                  ✅ No issues found
                 </td>
               </tr>
             </tbody>
@@ -990,7 +860,7 @@
     <!-- Correctie Modal - verbeterd met dummy waarden toon -->
     <div class="modal-overlay" *ngIf="isCorrectingIssue && selectedIssue">
       <div class="modal-card" style="width:480px;">
-        <div class="modal-header"><span>Data Correction</span></div>
+        <div class="modal-header"><span>🔧 Data Correction</span></div>
         <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
 
           <!-- Context info -->
@@ -1012,11 +882,11 @@
           <div class="form-group" style="margin:0;">
             <label>Correction method</label>
             <select [(ngModel)]="correctionMethod" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:4px; font-size:13px;">
-              <option value="Interpolate">Interpolate (linear between neighbours)</option>
-              <option value="LastGoodValue">Last valid value (12.3 °C)</option>
-              <option value="ManualOverwrite">Manual entry</option>
-              <option value="ReplaceWithZero">Replace with zero</option>
-              <option value="Discard">Mark as discarded</option>
+              <option value="Interpolate">📈 Interpolate (linear between neighbours)</option>
+              <option value="LastGoodValue">⏮️ Last valid value (12.3 °C)</option>
+              <option value="ManualOverwrite">✏️ Manual entry</option>
+              <option value="ReplaceWithZero">0️⃣ Replace with zero</option>
+              <option value="Discard">🗑️ Mark as discarded</option>
             </select>
           </div>
 
@@ -1032,7 +902,7 @@
 
           <!-- Verwachte correctie preview -->
           <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; padding:10px; font-size:12px;">
-            <div style="font-weight:600; color:#166534; margin-bottom:4px;">Correction preview</div>
+            <div style="font-weight:600; color:#166534; margin-bottom:4px;">📋 Correction preview</div>
             <div style="color:#374151;">
               <span *ngIf="correctionMethod==='Interpolate'">Value will be calculated using linear interpolation → <strong>~12.5 °C</strong></span>
               <span *ngIf="correctionMethod==='LastGoodValue'">Replaced by last valid measurement → <strong>12.3 °C</strong></span>
@@ -1046,15 +916,15 @@
         </div>
         <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
           <button class="btn-cars" style="background:#94a3b8;" (click)="cancelCorrection()">Cancel</button>
-          <button class="btn-cars" (click)="applyCorrection()">Apply Correction</button>
+          <button class="btn-cars" (click)="applyCorrection()">✅ Apply Correction</button>
         </div>
       </div>
     </div>
 
     <div class="dashboard-content" *ngIf="activeAtesPage === 'settings-validation'">
       <div class="toolbar-yellow">
-        <div class="toolbar-title">Validation Rules</div>
-        <button class="btn-circle" (click)="openAddValidationRule()" title="Nieuwe regel">+</button>
+        <div class="toolbar-title">📏 Validation Rules</div>
+        <button class="btn-circle" (click)="openAddValidationRule()" title="Nieuwe regel">➕</button>
       </div>
 
       <!-- Tabbladen: Completeness / Validity / Accuracy / Cross-Check -->
@@ -1064,10 +934,10 @@
                 style="padding:10px 18px; font-size:12px; font-weight:600; border:none; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; background:none; transition:all .15s;"
                 [style.borderBottomColor]="validationTab===tab?'#7f1d1d':'transparent'"
                 [style.color]="validationTab===tab?'#7f1d1d':'#64748b'">
-          <span *ngIf="tab==='completeness'">Completeness</span>
-          <span *ngIf="tab==='validity'">Validity (Bereik)</span>
-          <span *ngIf="tab==='accuracy'">Accuracy (Moving Mean)</span>
-          <span *ngIf="tab==='cross'">Cross-Variable</span>
+          <span *ngIf="tab==='completeness'">✅ Completeness</span>
+          <span *ngIf="tab==='validity'">📏 Validity (Bereik)</span>
+          <span *ngIf="tab==='accuracy'">🎯 Accuracy (Moving Mean)</span>
+          <span *ngIf="tab==='cross'">🔗 Cross-Variable</span>
         </button>
       </div>
 
@@ -1115,7 +985,7 @@
 
                   <td style="text-align:center;">
                     <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="openEditValidationRule(i)" title="Bewerken">✏️</button>
-                    <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)" title="Delete" style="font-size:13px; color:#7f1d1d; font-weight:700;">✕</button>
+                    <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)" title="Delete">🗑️</button>
                   </td>
                 </tr>
               </tbody>
@@ -1148,7 +1018,7 @@
                 </td>
                 <td style="text-align:center;">
                   <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="openEditValidationRule(i)">✏️</button>
-                  <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)" style="font-size:13px; color:#7f1d1d; font-weight:700;">✕</button>
+                  <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)">🗑️</button>
                 </td>
               </tr>
             </tbody>
@@ -1180,7 +1050,7 @@
                 </td>
                 <td style="text-align:center;">
                   <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="openEditValidationRule(i)">✏️</button>
-                  <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)" style="font-size:13px; color:#7f1d1d; font-weight:700;">✕</button>
+                  <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)">🗑️</button>
                 </td>
               </tr>
             </tbody>
@@ -1208,12 +1078,12 @@
                 <td style="font-weight:600;">{{r.crossCheckVariable}}</td>
                 <td style="text-align:center;">
                   <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="openEditValidationRule(i)">✏️</button>
-                  <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)" style="font-size:13px; color:#7f1d1d; font-weight:700;">✕</button>
+                  <button style="background:none;border:none;cursor:pointer;font-size:14px;" (click)="deleteValidationRule(i)">🗑️</button>
                 </td>
               </tr></ng-container>
               <tr *ngIf="crossCheckRulesCount === 0">
                 <td colspan="5" style="text-align:center;padding:30px;color:#94a3b8;font-style:italic;">
-                  No cross-variable rules configured. Click + and enable cross-check.
+                  No cross-variable rules configured. Click ➕ and enable cross-check.
                 </td>
               </tr>
             </tbody>
@@ -1226,13 +1096,13 @@
       <div class="modal-overlay" *ngIf="isAddingValidationRule">
         <div class="modal-card" style="width:600px; max-height:92vh; overflow-y:auto;">
           <div class="modal-header">
-            <span>{{ isEditingValidationRule ? 'Edit Validation Rule' : '+ New Validation Rule' }}</span>
+            <span>{{ isEditingValidationRule ? '✏️ Edit Validation Rule' : '➕ New Validation Rule' }}</span>
           </div>
           <div class="modal-body" style="display:flex; flex-direction:column; gap:0;">
 
             <!-- Basis -->
             <div style="padding:14px; border-bottom:1px solid #e2e8f0;">
-              <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">Basics</div>
+              <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">📋 Basics</div>
               <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
                 <div class="form-group" style="margin:0;">
                   <label>mRID</label>
@@ -1255,11 +1125,11 @@
 
             <!-- Completeness -->
             <div style="padding:14px; border-bottom:1px solid #e2e8f0;">
-              <div style="font-size:11px; font-weight:700; color:#16a34a; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px;">Completeness — Thresholds</div>
+              <div style="font-size:11px; font-weight:700; color:#16a34a; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px;">✅ Completeness — Thresholds</div>
 
               <!-- Meetinterval: basis voor alles -->
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px; margin-bottom:12px;">
-                <div style="font-size:10px; font-weight:700; color:#475569; text-transform:uppercase; margin-bottom:6px;">Expected measurement interval</div>
+                <div style="font-size:10px; font-weight:700; color:#475569; text-transform:uppercase; margin-bottom:6px;">📐 Expected measurement interval</div>
                 <div style="display:flex; align-items:center; gap:10px;">
                   <input type="number" [(ngModel)]="newValidationRule.expectedInterval" min="1" style="max-width:100px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:4px; font-size:13px; font-family:monospace;">
                   <span style="font-size:12px; color:#64748b;">minutes &nbsp;— how often is a measurement expected?</span>
@@ -1282,7 +1152,7 @@
 
             <!-- Validity -->
             <div style="padding:14px; border-bottom:1px solid #e2e8f0;">
-              <div style="font-size:11px; font-weight:700; color:#1d4ed8; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">Validity — Range</div>
+              <div style="font-size:11px; font-weight:700; color:#1d4ed8; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">📏 Validity — Range</div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                 <div class="form-group" style="margin:0;">
                   <label>Minimum value</label>
@@ -1303,7 +1173,7 @@
 
             <!-- Accuracy -->
             <div style="padding:14px; border-bottom:1px solid #e2e8f0;">
-              <div style="font-size:11px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">Accuracy — Moving Mean Control Limits</div>
+              <div style="font-size:11px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">🎯 Accuracy — Moving Mean Control Limits</div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                 <div class="form-group" style="margin:0;">
                   <label>Moving Mean Window (N points)</label>
@@ -1321,7 +1191,7 @@
 
             <!-- Cross-Variable Check -->
             <div style="padding:14px;">
-              <div style="font-size:11px; font-weight:700; color:#92400e; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">Cross-Variable Validation (optional)</div>
+              <div style="font-size:11px; font-weight:700; color:#92400e; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">🔗 Cross-Variable Validation (optional)</div>
               <div style="margin-bottom:10px;">
                 <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
                   <input type="checkbox" [(ngModel)]="newValidationRule.crossCheckEnabled" style="width:16px; height:16px;">
@@ -1346,7 +1216,7 @@
                 </div>
               </div>
               <p *ngIf="newValidationRule.crossCheckEnabled && newValidationRule.crossCheckVariable" style="margin:8px 0 0; font-size:12px; color:#374151; background:#fef3c7; padding:8px 12px; border-radius:6px;">
-                Rule: <strong>{{ newValidationRule.name }}</strong> 
+                📌 Rule: <strong>{{ newValidationRule.name }}</strong> 
                 <em>{{ newValidationRule.crossCheckOperator==='must_be_less_than' ? 'must never be greater than' : 'must never be less than' }}</em>
                 <strong>{{ newValidationRule.crossCheckVariable }}</strong>
               </p>
@@ -1355,14 +1225,14 @@
           </div>
           <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
             <button class="btn-cars" style="background:#94a3b8;" (click)="cancelValidationRule()">Cancel</button>
-            <button class="btn-cars" (click)="saveValidationRule()">Save</button>
+            <button class="btn-cars" (click)="saveValidationRule()">✅ Save</button>
           </div>
         </div>
       </div>
 
     </div>
-    <div class="dashboard-content" *ngIf="activeAtesPage === 'settings-history'"><div class="toolbar-yellow"><div class="toolbar-title">Modification History</div></div><div class="card full-width" style="margin-top:0; border-top:none;"><div class="table-container"><table class="report-table"><thead><tr><th>Tijd</th><th>Gebruiker</th><th>Action</th><th>Variable</th><th>Oud</th><th>Nieuw</th><th>Reden</th></tr></thead><tbody><tr *ngFor="let mod of modHistory"><td>{{mod.timestamp}}</td><td>{{mod.modifiedBy}}</td><td><span class="chip">{{mod.actionType}}</span></td><td>{{mod.variable}}</td><td style="color:red">{{mod.originalValue}}</td><td style="color:green">{{mod.newValue}}</td><td>{{mod.reason}}</td></tr></tbody></table></div></div></div>
-    <div class="dashboard-content" *ngIf="activeAtesPage === 'meldingen'"><div class="card full-width"><div class="card-header"><span>Active Notifications</span></div><div class="table-container"><table class="report-table"><thead><tr><th>Urg.</th><th>Active Since</th><th>Location</th><th>Alarm</th><th>Status</th></tr></thead><tbody><tr *ngFor="let m of meldingen"><td>{{m.urg}}</td><td>{{m.actief}}</td><td>{{m.loc}}</td><td>{{m.alarm}}</td><td>{{m.status}}</td></tr></tbody></table></div></div></div>
+    <div class="dashboard-content" *ngIf="activeAtesPage === 'settings-history'"><div class="toolbar-yellow"><div class="toolbar-title">📜 Modification History</div></div><div class="card full-width" style="margin-top:0; border-top:none;"><div class="table-container"><table class="report-table"><thead><tr><th>Tijd</th><th>Gebruiker</th><th>Action</th><th>Variable</th><th>Oud</th><th>Nieuw</th><th>Reden</th></tr></thead><tbody><tr *ngFor="let mod of modHistory"><td>{{mod.timestamp}}</td><td>{{mod.modifiedBy}}</td><td><span class="chip">{{mod.actionType}}</span></td><td>{{mod.variable}}</td><td style="color:red">{{mod.originalValue}}</td><td style="color:green">{{mod.newValue}}</td><td>{{mod.reason}}</td></tr></tbody></table></div></div></div>
+    <div class="dashboard-content" *ngIf="activeAtesPage === 'meldingen'"><div class="card full-width"><div class="card-header"><span>🔔 Active Notifications Overview</span></div><div class="table-container"><table class="report-table"><thead><tr><th>Urg.</th><th>Active Since</th><th>Location</th><th>Alarm</th><th>Status</th></tr></thead><tbody><tr *ngFor="let m of meldingen"><td>{{m.urg}}</td><td>{{m.actief}}</td><td>{{m.loc}}</td><td>{{m.alarm}}</td><td>{{m.status}}</td></tr></tbody></table></div></div></div>
     <div class="dashboard-content" *ngIf="['service', 'documentatie', 'instellingen', 'settings-contact', 'settings-template'].includes(activeAtesPage)"><div class="card full-width" style="text-align: center; padding: 50px;"><h2 style="color: #94a3b8;">{{ activeAtesPage | titlecase }}</h2><p style="color: #cbd5e1;">Module 4 / Overig</p></div></div>
 
     <div class="modal-overlay" *ngIf="isAddingCluster"><div class="modal-card"><div class="modal-header"><span>New Cluster</span></div><div class="modal-body"><input [(ngModel)]="newCluster.name" placeholder="Name"></div><div class="modal-footer"><button class="btn-cars" (click)="saveCluster()">Save</button></div></div></div>
@@ -1372,7 +1242,7 @@
 
 <div class="modal-overlay" *ngIf="showExportModal">
         <div class="modal-card">
-            <div class="modal-header"><span>PDF Export</span></div>
+            <div class="modal-header"><span>📄 PDF Export</span></div>
             <div class="modal-body">
                 <p style="font-size:12px; color:#666; margin-bottom:15px;">Configure the PDF output settings.</p>
                 
